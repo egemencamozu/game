@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE-377 Game Programming - RTS Game Project Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 10pt;
+            line-height: 1.4;
+            max-width: 21cm;
+            margin: 0 auto;
+            padding: 2cm;
+            background: white;
+            color: #000;
+        }
+        
+        h1 {
+            font-size: 24pt;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        h2 {
+            font-size: 12pt;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        h3 {
+            font-size: 11pt;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-style: italic;
+        }
+        
+        h4 {
+            font-size: 10pt;
+            margin-top: 12px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        
+        p {
+            text-align: justify;
+            margin-bottom: 10px;
+            text-indent: 0.5cm;
+        }
+        
+        .authors {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .author-name {
+            font-weight: bold;
+            font-size: 11pt;
+        }
+        
+        .author-info {
+            font-size: 9pt;
+            font-style: italic;
+        }
+        
+        .abstract {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 3px solid #333;
+        }
+        
+        .abstract-title {
+            font-weight: bold;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .keywords {
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .two-column {
+            column-count: 2;
+            column-gap: 1cm;
+        }
+        
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 8pt;
+            background: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        pre {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 7.5pt;
+            background: #f4f4f4;
+            padding: 10px;
+            margin: 10px 0;
+            overflow-x: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .code-caption {
+            font-size: 9pt;
+            font-style: italic;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin-left: 1cm;
+            margin-bottom: 10px;
+        }
+        
+        li {
+            margin-bottom: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 9pt;
+        }
+        
+        th, td {
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: left;
+        }
+        
+        th {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+        
+        .table-caption {
+            font-size: 9pt;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        
+        .figure {
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .figure-caption {
+            font-size: 9pt;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        .section-break {
+            break-inside: avoid;
+        }
+        
+        .references {
+            font-size: 9pt;
+        }
+        
+        .references p {
+            text-indent: -0.5cm;
+            padding-left: 0.5cm;
+            margin-bottom: 5px;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Real-Time Strategy (RTS) Game Development with Unity and Photon Networking</h1>
+    
+    <div class="authors">
+        <p class="author-name">Egemen ÇAMÖZÜ, Yunus Emre BALCI</p>
+        <p class="author-info">CSE-377 Game Programming</p>
+        <p class="author-info">Department of Computer Science and Engineering</p>
+        <p class="author-info">[Akdeniz Üniversitesi]</p>
+        <p class="author-info">December 2025</p>
+    </div>
+
+    <!-- ABSTRACT -->
+    <div class="abstract">
+        <p class="abstract-title">Abstract</p>
+        <p style="text-indent: 0;">
+            Bu projede, Age of Empires serisinden ilham alınarak Unity oyun motoru ve Photon Unity Networking (PUN) SDK kullanılarak 
+            çok oyunculu bir Real-Time Strategy (RTS) oyunu geliştirilmiştir. Proje kapsamında birim oluşturma (unit creation), 
+            ordu formasyonu (army formation), kaynak toplama ve yönetimi (resource collection and management), bina inşası (building construction), 
+            ve multiplayer sesli iletişim (Photon Voice SDK ile Spatial Voice Chat) özellikleri implement edilmiştir. 
+            Oyun, ağ üzerinden senkronize edilmiş birimler, kaynaklar ve yapılar ile gerçek zamanlı strateji deneyimi sunmaktadır.
+            Object-Oriented Programming (OOP) prensipleri, Unity'nin NetworkBehaviour sistemi ve ServerRpc/ClientRpc mekanizmaları 
+            etkin bir şekilde kullanılmıştır. Bu rapor, projenin teknik detaylarını, karşılaşılan zorlukları ve elde edilen başarıları 
+            kapsamlı bir şekilde açıklamaktadır.
+        </p>
+        <p class="keywords"><strong>Keywords:</strong> Real-Time Strategy, Unity, Photon Networking, Multiplayer, C#, Game Development, OOP, Resource Management, Unit Control</p>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <h2>I. Introduction</h2>
+    
+    <h3>A. Inspiration (İlham Kaynağı)</h3>
+    <p>
+        Bu projenin temel ilham kaynağı, oyun tarihinin en ikonik RTS serilerinden biri olan Age of Empires'tır. 
+        Age of Empires, oyuncuların kaynak toplayarak ordular kurduğu, stratejik kararlar aldığı ve düşmanlarını yenmeye çalıştığı 
+        bir oyun türünü popülerleştirmiştir. Projemizde bu klasik mekanikleri modern teknolojilerle (Unity, Photon) 
+        birleştirerek çok oyunculu bir RTS deneyimi oluşturmayı hedefledik.
+    </p>
+    <p>
+        RTS oyunları, eş zamanlı olarak birden fazla birimi kontrol etmeyi, kaynakları verimli kullanmayı ve 
+        rakibe karşı stratejik hamleler yapmayı gerektiren karmaşık sistemlerdir. Bu tür bir oyun geliştirmek, 
+        hem teknik hem de tasarım açısından önemli zorluklar içermektedir.
+    </p>
+
+    <h3>B. What It Does (Ne Yapar?)</h3>
+    <p>
+        Geliştirilen RTS oyunu aşağıdaki temel özellikleri sunmaktadır:
+    </p>
+    <ul>
+        <li><strong>Multiplayer Destek:</strong> Photon Unity Networking kullanılarak 2 oyunculu online oyun desteği</li>
+        <li><strong>Kaynak Yönetimi:</strong> Odun (Wood), Taş (Stone) ve Altın (Gold) kaynaklarının toplanması ve yönetimi</li>
+        <li><strong>Birim Oluşturma:</strong> Köylü (Villager), Mızrakçı (Pikeman), Okçu (Archer) ve Şövalye (Paladin) birimleri</li>
+        <li><strong>Bina İnşası:</strong> Kışla (Barracks) ve depo (Storage) binalarının inşa edilmesi</li>
+        <li><strong>Ordu Formasyonu:</strong> Kare, Çizgi, Kama, Çember ve Dağınık formasyon seçenekleri</li>
+        <li><strong>Savaş Sistemi:</strong> Otomatik düşman algılama ve saldırı mekanizması</li>
+        <li><strong>RTS Kamera:</strong> Harita üzerinde serbest hareket, zoom ve açı kontrolü</li>
+        <li><strong>Sesli İletişim:</strong> Photon Voice SDK ile oyuncular arası sesli iletişim</li>
+    </ul>
+
+    <h3>C. How You Built It (Nasıl Geliştirdik?)</h3>
+    <p>
+        Proje, Unity 6000.2.13f1 versiyonu kullanılarak geliştirilmiştir. Multiplayer altyapısı için 
+        Unity Netcode for GameObjects tercih edilmiştir. Geliştirme süreci şu aşamalardan oluşmuştur:
+    </p>
+    <ol>
+        <li>Temel oyun mekanikleri ve birim sisteminin tasarlanması</li>
+        <li>Object-Oriented mimari ile sınıf hiyerarşisinin oluşturulması</li>
+        <li>Network senkronizasyonu için ServerRpc/ClientRpc sisteminin implement edilmesi</li>
+        <li>Kaynak yönetim sisteminin geliştirilmesi</li>
+        <li>UI elementlerinin tasarlanması ve programlanması</li>
+        <li>Test ve hata düzeltme süreçleri</li>
+    </ol>
+
+    <h3>D. Challenges You Ran Into (Karşılaşılan Zorluklar)</h3>
+    <p>
+        Proje süresince birçok teknik zorlukla karşılaşılmıştır:
+    </p>
+    <ul>
+        <li><strong>Network Senkronizasyonu:</strong> Tüm oyuncular arasında birim pozisyonları, kaynak miktarları ve oyun durumunun tutarlı tutulması zorlu olmuştur. NetworkVariable kullanımı ve ServerRpc/ClientRpc mekanizmalarının doğru implementasyonu kritik önem taşımıştır.</li>
+        <li><strong>NavMesh Entegrasyonu:</strong> Birim hareketlerinde pathfinding sorunları yaşanmış, özellikle birden fazla birimin aynı hedefe gitmesi sırasında çakışmalar oluşmuştur. ObstacleAvoidance ve stoppingDistance ayarları ile çözüm üretilmiştir.</li>
+        <li><strong>Animator Senkronizasyonu:</strong> Farklı birim tiplerinin animasyonlarının network üzerinden doğru çalışması için özel çözümler geliştirilmiştir.</li>
+        <li><strong>Kaynak Yarış Koşulları:</strong> Birden fazla köylünün aynı kaynağı aynı anda toplaması durumunda oluşan race condition sorunları server-authoritative yapıyla çözülmüştür.</li>
+        <li><strong>Ownership ve Authority:</strong> Hangi işlemlerin server'da hangi işlemlerin client'ta yapılacağının belirlenmesi önemli bir tasarım kararı olmuştur.</li>
+    </ul>
+
+    <h3>E. Accomplishments That You Are Proud Of (Gurur Duyduğumuz Başarılar)</h3>
+    <ul>
+        <li>Tamamen fonksiyonel bir multiplayer RTS oyunu geliştirmiş olmak</li>
+        <li>Modüler ve genişletilebilir bir kod mimarisi oluşturmak (UnitBase → SoldierUnit/VillagerUnit)</li>
+        <li>6 farklı formasyon tipinin matematiksel olarak doğru implementasyonu</li>
+        <li>Gerçek zamanlı kaynak senkronizasyonunun başarıyla sağlanması</li>
+        <li>Okçu birimlerinin ok atma mekaniğinin başarılı implementasyonu</li>
+        <li>Oyun sonu koşullarının (kazanma/kaybetme) doğru algılanması</li>
+    </ul>
+
+    <h3>F. What You Learned (Öğrendiklerimiz)</h3>
+    <ul>
+        <li>Unity Netcode for GameObjects mimarisi ve best practices</li>
+        <li>Multiplayer oyunlarda state management teknikleri</li>
+        <li>RTS oyunlarında birim seçimi ve kontrol mekanikleri</li>
+        <li>NavMesh ve pathfinding optimizasyonu</li>
+        <li>Game design patterns (Observer, Singleton, State Machine)</li>
+        <li>Unity UI sistemi ve TextMeshPro kullanımı</li>
+        <li>Performans optimizasyonu ve object pooling kavramları</li>
+    </ul>
+
+    <!-- METHOD AND CODE EXPLANATION -->
+    <h2>II. Method and Code Explanation</h2>
+
+    <h3>A. Project Architecture (Proje Mimarisi)</h3>
+    <p>
+        Proje, katmanlı bir mimari ile geliştirilmiştir. Temel bileşenler şunlardır:
+    </p>
+
+    <p class="table-caption">Tablo 1: Proje Katmanları</p>
+    <table>
+        <tr>
+            <th>Katman</th>
+            <th>Açıklama</th>
+            <th>Örnek Sınıflar</th>
+        </tr>
+        <tr>
+            <td>Core Systems</td>
+            <td>Oyun yönetimi, network, spawn</td>
+            <td>GameManager, PlayerSpawnManager</td>
+        </tr>
+        <tr>
+            <td>Unit System</td>
+            <td>Birim kontrolü ve davranışları</td>
+            <td>UnitBase, SoldierUnit, VillagerUnit</td>
+        </tr>
+        <tr>
+            <td>Resource System</td>
+            <td>Kaynak toplama ve yönetimi</td>
+            <td>ResourceManager, ResourceNode</td>
+        </tr>
+        <tr>
+            <td>Combat System</td>
+            <td>Savaş mekaniği</td>
+            <td>Fighter, Health, CombatTarget</td>
+        </tr>
+        <tr>
+            <td>Building System</td>
+            <td>Bina inşası</td>
+            <td>BuildingConstruction, StorageBuilding</td>
+        </tr>
+        <tr>
+            <td>UI System</td>
+            <td>Kullanıcı arayüzü</td>
+            <td>TrainingUI, BuildingPurchaseUI</td>
+        </tr>
+    </table>
+
+    <h3>B. Object-Oriented Design (Nesne Yönelimli Tasarım)</h3>
+    
+    <h4>1. UnitBase - Abstract Base Class</h4>
+    <p>
+        Tüm kontrol edilebilir birimler (askerler ve köylüler) UnitBase soyut sınıfından türetilmiştir. 
+        Bu yaklaşım, polimorfizm sayesinde RTSController'ın tüm birim tiplerini tek bir liste üzerinden yönetmesini sağlar.
+    </p>
+
+    <pre>
+public abstract class UnitBase : NetworkBehaviour
+{
+    // Seçim görselini aç/kapa
+    public abstract void SetSelected(bool selected);
+
+    // Hareket komutu
+    public abstract void CommandMoveTo(Vector3 position);
+
+    // Saldırı komutu
+    public abstract void CommandAttack(CombatTarget target);
+
+    // Birim tipini string olarak döndür
+    public virtual string GetUnitName()
+    {
+        return gameObject.name;
+    }
+}
+    </pre>
+    <p class="code-caption">Kod 1: UnitBase abstract sınıfı</p>
+
+    <h4>2. SoldierUnit - Asker Sınıfı</h4>
+    <p>
+        SoldierUnit, UnitBase sınıfından türetilmiştir ve tüm asker birimleri için temel işlevselliği sağlar. 
+        Mızrakçı, Okçu ve Şövalye birimleri bu sınıfı kullanır veya extend eder.
+    </p>
+
+    <pre>
+public class SoldierUnit : UnitBase
+{
+    [Header("Soldier Settings")]
+    [SerializeField] private SoldierType soldierType;
+    [SerializeField] private float attackDamage = 15f;
+    [SerializeField] private float attackRange = 5f;
+    [SerializeField] private float attackSpeed = 1f; 
+    
+    [Header("Movement")]
+    [SerializeField] private float moveSpeed = 5f;
+    
+    [Header("Auto Attack")]
+    [SerializeField] private bool autoAttackEnabled = true; 
+    [SerializeField] private float detectionRange = 8f; 
+    
+    // Components
+    protected NavMeshAgent agent;
+    protected Animator animator;
+    protected Fighter fighter;
+    protected Health health;
+    
+    // Network variables
+    private NetworkVariable&lt;UnitState&gt; currentState = new NetworkVariable&lt;UnitState&gt;(
+        UnitState.Idle,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+        
+    protected virtual void Awake()
+    {
+        agent = GetComponent&lt;NavMeshAgent&gt;();
+        animator = GetComponent&lt;Animator&gt;();
+        fighter = GetComponent&lt;Fighter&gt;();
+        health = GetComponent&lt;Health&gt;();
+        
+        // Fighter'a silah istatistiklerini aktar
+        if (fighter != null)
+        {
+            fighter.SetWeaponStats(attackRange, attackDamage, attackSpeed);
+        }
+        
+        if (agent != null)
+        {
+            agent.speed = moveSpeed;
+            agent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
+        }
+    }
+}
+    </pre>
+    <p class="code-caption">Kod 2: SoldierUnit sınıfı temel yapısı</p>
+
+    <h4>3. VillagerUnit - Köylü Sınıfı</h4>
+    <p>
+        Köylüler kaynak toplama, depoya taşıma ve basit savaş yeteneklerine sahiptir. 
+        Meslek sistemi (Lumberjack, Miner) ile farklı kaynak tiplerini toplayabilirler.
+    </p>
+
+    <pre>
+public enum VillagerJob
+{
+    Unemployed,
+    Lumberjack,  // Odun toplar
+    Miner        // Taş ve Altın toplar
+}
+
+public enum VillagerUnitState
+{
+    Idle,
+    Moving,
+    Gathering,
+    ReturningToBase,
+    Fighting,
+    Dead
+}
+
+public class VillagerUnit : UnitBase
+{
+    [Header("Villager Jobs & Stats")]
+    [SerializeField] private VillagerJob currentJob = VillagerJob.Unemployed;
+    [SerializeField] private float gatherRate = 1.0f;
+    [SerializeField] private int gatherAmountPerTick = 2;
+    [SerializeField] private int maxInventoryCapacity = 20;
+    
+    [Header("Current Inventory")]
+    [SerializeField] private ResourceType carryingResourceType;
+    private NetworkVariable&lt;int&gt; currentInventoryAmount = new NetworkVariable&lt;int&gt;(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+
+    // State Machine ile durum yönetimi
+    private NetworkVariable&lt;VillagerUnitState&gt; currentState = new NetworkVariable&lt;VillagerUnitState&gt;(
+        VillagerUnitState.Idle,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+}
+    </pre>
+    <p class="code-caption">Kod 3: VillagerUnit sınıfı ve State Machine yapısı</p>
+
+    <h3>C. Resource Management System (Kaynak Yönetim Sistemi)</h3>
+    <p>
+        Kaynak yönetimi, oyunun temel mekaniklerinden biridir. ResourceManager singleton sınıfı, 
+        tüm oyuncuların kaynaklarını merkezi olarak yönetir ve ağ üzerinden senkronize eder.
+    </p>
+
+    <pre>
+public class ResourceManager : NetworkBehaviour
+{
+    public static ResourceManager Instance;
+    
+    // Her ClientID için kaynakları tutan sözlük
+    private Dictionary&lt;ulong, Dictionary&lt;ResourceType, int&gt;&gt; playerResources = 
+        new Dictionary&lt;ulong, Dictionary&lt;ResourceType, int&gt;&gt;();
+
+    private void InitializePlayer(ulong clientId)
+    {
+        if (!playerResources.ContainsKey(clientId))
+        {
+            playerResources[clientId] = new Dictionary&lt;ResourceType, int&gt;
+            {
+                { ResourceType.Wood, 200 },    // Başlangıç odun
+                { ResourceType.Stone, 100 },   // Başlangıç taş
+                { ResourceType.Gold, 100 }     // Başlangıç altın
+            };
+        }
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    public void DepositResourceServerRpc(ulong clientId, ResourceType type, int amount)
+    {
+        if (!playerResources.ContainsKey(clientId)) InitializePlayer(clientId);
+        playerResources[clientId][type] += amount;
+        
+        // İlgili oyuncuya kaynak güncellemesini gönder
+        NotifyResourceChangeClientRpc(clientId, type, playerResources[clientId][type]);
+    }
+    
+    [ClientRpc]
+    private void NotifyResourceChangeClientRpc(ulong targetClientId, ResourceType type, int newAmount)
+    {
+        // Sadece ilgili oyuncu günceller
+        if (NetworkManager.Singleton.LocalClientId != targetClientId) return;
+        playerResources[targetClientId][type] = newAmount;
+        OnResourcesUpdated?.Invoke(targetClientId);
+    }
+}
+    </pre>
+    <p class="code-caption">Kod 4: ResourceManager - Kaynak yönetimi ve network senkronizasyonu</p>
+
+    <h4>Resource Node ve Toplama Mekaniği</h4>
+    <pre>
+public class ResourceNode : NetworkBehaviour
+{
+    [Header("Resource Settings")]
+    public ResourceType resourceType = ResourceType.Wood;
+    public int maxResourceAmount = 100;
+    
+    private NetworkVariable&lt;int&gt; currentAmount = new NetworkVariable&lt;int&gt;();
+    
+    public bool Harvest(int amount, out int actualAmount)
+    {
+        if (!IsServer)
+        {
+            actualAmount = 0;
+            return false;
+        }
+        
+        actualAmount = Mathf.Min(amount, currentAmount.Value);
+        currentAmount.Value -= actualAmount;
+        
+        // Kaynak bittiğinde node'u yok et
+        if (currentAmount.Value &lt;= 0)
+        {
+            GetComponent&lt;NetworkObject&gt;().Despawn();
+            Destroy(gameObject);
+        }
+        
+        return true;
+    }
+}
+    </pre>
+    <p class="code-caption">Kod 5: ResourceNode - Toplanabilir kaynak sistemi</p>
+
+    <h3>D. Combat System (Savaş Sistemi)</h3>
+    <p>
+        Savaş sistemi, Fighter ve Health component'lerinin birlikte çalışmasıyla oluşturulmuştur.
+        Network senkronizasyonu için NetworkVariable kullanılmaktadır.
+    </p>
+
+    <pre>
+public class Fighter : NetworkBehaviour, IAction
+{
+    [SerializeField] float timeBetweenAttacks = 1f;
+    [SerializeField] float weaponRange = 5f;
+    [SerializeField] float weaponDamage = 10f;
+
+    private CombatTarget currentTarget;
+    private NetworkVariable&lt;ulong&gt; targetNetworkId = new NetworkVariable&lt;ulong&gt;(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+    
+    private float timeSinceLastAttack;
+    private Animator animator;
+    private Mover mover;
+
+    public void SetWeaponStats(float range, float damage, float speed)
+    {
+        this.weaponRange = range;
+        this.weaponDamage = damage;
+        this.timeBetweenAttacks = speed;
+    }
+    
+    private void Update()
+    {
+        timeSinceLastAttack += Time.deltaTime;
+
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver())
+        {
+            if (mover != null) mover.Cancel();
+            return;
+        }
+
+        if (currentTarget == null) return;
+        
+        // Hedef öldü mü kontrol et
+        Health targetHealth = currentTarget.GetComponent&lt;Health&gt;();
+        if (targetHealth != null && targetHealth.IsDead())
+        {
+            Cancel();
+            return;
+        }
+
+        float distance = Vector3.Distance(transform.position, currentTarget.transform.position);
+        // Menzildeyse saldır, değilse yaklaş
+    }
+}
+    </pre>
+    <p class="code-caption">Kod 6: Fighter - Savaş mekanikği</p>
+
+    <h4>Health System</h4>
+    <pre>
+public class Health : NetworkBehaviour
+{
+    [SerializeField] float maxHealth = 100f;
+    [SerializeField] bool destroyOnDeath = true;
+    
+    public event System.Action OnDeath;
+    
+    private NetworkVariable&lt;float&gt; currentHealth = new NetworkVariable&lt;float&gt;(
+        100f,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+    
+    public void TakeDamage(float damage)
+    {
+        if (!IsServer) return;
+        currentHealth.Value = Mathf.Max(currentHealth.Value - damage, 0);
+    }
+    
+    private void HandleDeath()
+    {
+        OnDeath?.Invoke();
+        
+        if (IsServer && destroyOnDeath)
+        {
+            StartCoroutine(DestroyAfterDelay(1f));
+        }
+    }
+    
+    public bool IsDead() => currentHealth.Value &lt;= 0;
+}
+    </pre>
+    <p class="code-caption">Kod 7: Health - Can sistemi ve ölüm mekanikği</p>
+
+    <h3>E. Army Formation System (Ordu Formasyon Sistemi)</h3>
+    <p>
+        Oyuncular seçili birimlerini 6 farklı formasyonda düzenleyebilir. Her formasyon tipi için 
+        matematiksel hesaplamalar yapılarak birim pozisyonları belirlenir.
+    </p>
+
+    <pre>
+public enum FormationType
+{
+    Square,     // Kare
+    Line,       // Düz çizgi
+    Column,     // Kolon (dik sıra)
+    Wedge,      // V şeklinde
+    Circle,     // Çember
+    Scatter     // Dağınık
+}
+
+public class ArmyFormation : NetworkBehaviour
+{
+    [Header("Formation Settings")]
+    [SerializeField] private FormationType formationType = FormationType.Square;
+    [SerializeField] private float spacing = 2f;
+    
+    private List&lt;SoldierUnit&gt; units = new List&lt;SoldierUnit&gt;();
+    
+    private void ArrangeInSquare(Vector3 center)
+    {
+        int rowSize = Mathf.CeilToInt(Mathf.Sqrt(units.Count));
+        
+        for (int i = 0; i &lt; units.Count; i++)
+        {
+            int row = i / rowSize;
+            int col = i % rowSize;
+            
+            Vector3 offset = new Vector3(
+                (col - rowSize / 2f) * spacing,
+                0,
+                (row - units.Count / rowSize / 2f) * spacing
+            );
+            
+            units[i].SetFormationOffset(offset);
+        }
+    }
+    
+    private void ArrangeInLine(Vector3 center)
+    {
+        int halfCount = units.Count / 2;
+        
+        for (int i = 0; i &lt; units.Count; i++)
+        {
+            float offset = (i - halfCount) * spacing;
+            Vector3 position = center + transform.right * offset;
+            units[i].SetFormationOffset(transform.InverseTransformPoint(position));
+        }
+    }
+    
+    private void ArrangeInCircle(Vector3 center)
+    {
+        float angleStep = 360f / units.Count;
+        
+        for (int i = 0; i &lt; units.Count; i++)
+        {
+            float angle = i * angleStep * Mathf.Deg2Rad;
+            Vector3 offset = new Vector3(
+                Mathf.Cos(angle) * spacing * 2,
+                0,
+                Mathf.Sin(angle) * spacing * 2
+            );
+            
+            units[i].SetFormationOffset(offset);
+        }
+    }
+}
+    </pre>
+    <p class="code-caption">Kod 8: ArmyFormation - Formasyon hesaplamaları</p>
+
+    <h3>F. Unit Training System (Birim Eğitim Sistemi)</h3>
+    <p>
+        Asker üretimi, kaynak harcama ve eğitim süresi gerektiren bir kuyruk sistemiyle çalışır.
+    </p>
+
+    <pre>
+public class UnitTrainingSystem : NetworkBehaviour
+{
+    [System.Serializable]
+    public class UnitCost
+    {
+        public int wood = 0;
+        public int stone = 0;
+        public int gold = 0;
+        public float trainingTime = 5f;
+    }
+
+    [Header("Unit Costs")]
+    public UnitCost pikemanCost = new UnitCost { wood = 25, stone = 0, gold = 10, trainingTime = 10f };
+    public UnitCost archerCost = new UnitCost { wood = 30, stone = 0, gold = 15, trainingTime = 12f };
+    public UnitCost paladinCost = new UnitCost { wood = 0, stone = 50, gold = 75, trainingTime = 20f };
+
+    private Dictionary&lt;ulong, List&lt;TrainingQueueItem&gt;&gt; trainingQueues = new Dictionary&lt;ulong, List&lt;TrainingQueueItem&gt;&gt;();
+
+    [ServerRpc(RequireOwnership = false)]
+    public void StartTrainingServerRpc(UnitType unitType, ulong clientId)
+    {
+        UnitCost cost = GetUnitCost(unitType);
+        
+        // Kaynak kontrolü
+        if (!HasEnoughResources(clientId, cost))
+        {
+            Debug.LogWarning("Yetersiz kaynak!");
+            return;
+        }
+
+        // Kaynakları harca
+        SpendResources(clientId, cost);
+
+        // Eğitim kuyruğuna ekle
+        TrainingQueueItem newTraining = new TrainingQueueItem
+        {
+            unitType = unitType,
+            startTime = Time.time,
+            completionTime = Time.time + cost.trainingTime,
+            clientId = clientId
+        };
+
+        trainingQueues[clientId].Add(newTraining);
+        NotifyQueueChangeClientRpc(clientId, trainingQueues[clientId].Count);
+    }
+
+    private void Update()
+    {
+        if (!IsServer) return;
+
+        // Tamamlanan eğitimleri kontrol et
+        foreach (var kvp in trainingQueues)
+        {
+            for (int i = kvp.Value.Count - 1; i >= 0; i--)
+            {
+                if (Time.time >= kvp.Value[i].completionTime)
+                {
+                    SpawnTrainedUnit(kvp.Value[i].unitType, kvp.Key);
+                    kvp.Value.RemoveAt(i);
+                }
+            }
+        }
+    }
+}
+    </pre>
+    <p class="code-caption">Kod 9: UnitTrainingSystem - Asker eğitim sistemi</p>
+
+    <h3>G. RTS Controller (Ana Kontrol Sistemi)</h3>
+    <p>
+        RTSController, oyuncunun tüm birimlerle etkileşimini yöneten merkezi sınıftır.
+        Box selection, tekil seçim, hareket komutları ve saldırı komutları bu sınıf tarafından işlenir.
+    </p>
+
+    <pre>
+public class RTSController : MonoBehaviour
+{
+    private List&lt;UnitBase&gt; selectedUnits = new List&lt;UnitBase&gt;();
+    private Camera mainCamera;
+    
+    private Vector3 boxSelectStartPos;
+    private bool isBoxSelecting = false;
+    
+    private ulong LocalClientId => NetworkManager.Singleton?.LocalClientId ?? 0;
+    
+    private void HandleMouseInput()
+    {
+        if (IsMenuOpen) return;
+        
+        if (Input.GetMouseButtonDown(1))
+        {
+            boxSelectStartPos = Input.mousePosition;
+            isBoxSelecting = false;
+        }
+        
+        if (Input.GetMouseButton(1))
+        {
+            if ((Input.mousePosition - boxSelectStartPos).magnitude > 20f)
+                isBoxSelecting = true;
+        }
+        
+        if (Input.GetMouseButtonUp(1))
+        {
+            if (isBoxSelecting) PerformBoxSelection();
+            else HandleSingleClick();
+        }
+    }
+    
+    private void HandleSingleClick()
+    {
+        Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
+        if (Physics.Raycast(ray, out RaycastHit hit))
+        {
+            if (selectedUnits.Count > 0)
+            {
+                // Düşman varsa saldır
+                CombatTarget enemy = hit.collider.GetComponent&lt;CombatTarget&gt;();
+                if (enemy != null && IsEnemy(enemy))
+                {
+                    CommandAttack(enemy);
+                    return;
+                }
+                
+                // Kaynak varsa topla
+                ResourceNode resource = hit.collider.GetComponent&lt;ResourceNode&gt;();
+                if (resource != null)
+                {
+                    CommandGatherNode(resource);
+                    return;
+                }
+                
+                // Zemine tıklandıysa hareket et
+                CommandMove(hit.point);
+            }
+        }
+    }
+    
+    private void PerformBoxSelection()
+    {
+        DeselectAll();
+        UnitBase[] allUnits = FindObjectsByType&lt;UnitBase&gt;(FindObjectsSortMode.None);
+        
+        foreach (var unit in allUnits)
+        {
+            if (unit.OwnerClientId != LocalClientId) continue;
+            
+            Vector3 screenPos = mainCamera.WorldToScreenPoint(unit.transform.position);
+            if (IsWithinSelectionBox(screenPos))
+            {
+                selectedUnits.Add(unit);
+                unit.SetSelected(true);
+            }
+        }
+    }
+}
+    </pre>
+    <p class="code-caption">Kod 10: RTSController - Birim seçimi ve komut sistemi</p>
+
+    <h3>H. Building Construction System (Bina İnşa Sistemi)</h3>
+    <pre>
+public class BuildingConstruction : NetworkBehaviour
+{
+    [Header("Building Settings")]
+    [SerializeField] private string buildingName = "Barracks";
+    [SerializeField] private int woodCost = 100;
+    [SerializeField] private int stoneCost = 50;
+    [SerializeField] private int goldCost = 0;
+    [SerializeField] private float constructionTime = 5f;
+    
+    private NetworkVariable&lt;bool&gt; isConstructed = new NetworkVariable&lt;bool&gt;(
+        false,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+    
+    private NetworkVariable&lt;float&gt; constructionProgress = new NetworkVariable&lt;float&gt;(
+        0f,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+    
+    public void StartConstruction()
+    {
+        if (!IsServer || isConstructed.Value) return;
+        
+        isConstructing = true;
+        constructionStartTime = Time.time;
+        constructionProgress.Value = 0f;
+    }
+    
+    private void Update()
+    {
+        if (!IsServer || !isConstructing) return;
+        
+        float elapsed = Time.time - constructionStartTime;
+        constructionProgress.Value = Mathf.Clamp01(elapsed / constructionTime);
+        
+        if (constructionProgress.Value >= 1f)
+        {
+            isConstructed.Value = true;
+            isConstructing = false;
+        }
+    }
+    
+    public bool CanAfford(int wood, int stone, int gold)
+    {
+        return wood >= woodCost && stone >= stoneCost && gold >= goldCost;
+    }
+}
+    </pre>
+    <p class="code-caption">Kod 11: BuildingConstruction - Bina inşa sistemi</p>
+
+    <h3>I. Camera Controller (Kamera Kontrolü)</h3>
+    <pre>
+public class CameraController : MonoBehaviour
+{
+    new Camera camera;
+    private float cameraAngleX = 60;
+    private float cameraAngleY = 0;
+
+    void Update()
+    {
+        float moveSpeed = 24f * Mathf.Pow(3, (Time.time - timeMovingStarted));
+        if (moveSpeed > 200f) moveSpeed = 200f;
+        
+        if (moveScreenLeft)
+            camera.transform.position -= new Vector3(Time.deltaTime * moveSpeed, 0, 0);
+        if (moveScreenRight)
+            camera.transform.position += new Vector3(Time.deltaTime * moveSpeed, 0, 0);
+        if (moveScreenUp)
+            camera.transform.position += new Vector3(0, 0, Time.deltaTime * moveSpeed);
+        if (moveScreenDown)
+            camera.transform.position -= new Vector3(0, 0, Time.deltaTime * moveSpeed);
+            
+        // Zoom kontrolü
+        if (zoomIn && Game.Instance.CameraHeight > 10)
+        {
+            Game.Instance.CameraHeight -= Time.deltaTime * 10f;
+            camera.transform.position = new Vector3(
+                camera.transform.position.x, 
+                Game.Instance.CameraHeight, 
+                camera.transform.position.z);
+        }
+    }
+}
+    </pre>
+    <p class="code-caption">Kod 12: CameraController - RTS kamera kontrolü</p>
+
+    <h3>J. Network Architecture (Ağ Mimarisi)</h3>
+    <p>
+        Oyun, Server-Authoritative mimari kullanmaktadır. Tüm kritik işlemler (kaynak değişiklikleri, 
+        hasar hesaplama, birim spawn) server tarafında gerçekleştirilir ve client'lara ClientRpc ile bildirilir.
+    </p>
+
+    <p class="table-caption">Tablo 2: Network İletişim Yöntemleri</p>
+    <table>
+        <tr>
+            <th>Yöntem</th>
+            <th>Kullanım Amacı</th>
+            <th>Örnek</th>
+        </tr>
+        <tr>
+            <td>NetworkVariable</td>
+            <td>Sürekli senkronize edilen veriler</td>
+            <td>Health, UnitState, Position</td>
+        </tr>
+        <tr>
+            <td>ServerRpc</td>
+            <td>Client'tan Server'a istekler</td>
+            <td>TrainUnit, DepositResource</td>
+        </tr>
+        <tr>
+            <td>ClientRpc</td>
+            <td>Server'dan Client'lara bildirimler</td>
+            <td>NotifyResourceChange, GameOver</td>
+        </tr>
+    </table>
+
+    <h3>K. Archer Unit - Özel Implementasyon</h3>
+    <p>
+        Okçu birimi, SoldierUnit'ten türetilmiş özel bir sınıftır ve uzaktan ok atma yeteneğine sahiptir.
+    </p>
+
+    <pre>
+public class ArcherUnit : SoldierUnit
+{
+    [Header("Archer Specific")]
+    [SerializeField] private GameObject arrowPrefab;
+    [SerializeField] private Transform arrowSpawnPoint;
+    [SerializeField] private float arrowSpeed = 20f;
+    [SerializeField] private float arrowArcHeight = 2f;
+    [SerializeField] private float archerRange = 10f;
+    [SerializeField] private float arrowDamage = 15f;
+    
+    private float lastArrowTime = 0f;
+    private float arrowCooldown = 2f;
+    
+    protected override void Awake()
+    {
+        base.Awake();
+        
+        if (agent != null)
+        {
+            agent.stoppingDistance = archerRange * 0.7f;
+        }
+    }
+    
+    private void TryShootArrow()
+    {
+        if (Time.time - lastArrowTime < arrowCooldown) return;
+        
+        CombatTarget target = fighter.GetCurrentTarget();
+        if (target == null) return;
+        
+        float distance = Vector3.Distance(transform.position, target.transform.position);
+        if (distance > archerRange) return;
+        
+        ShootArrowToTarget(target);
+        lastArrowTime = Time.time;
+    }
+}
+    </pre>
+    <p class="code-caption">Kod 13: ArcherUnit - Okçu birimi ve ok atma mekaniği</p>
+
+    <h3>L. Game Manager (Oyun Yöneticisi)</h3>
+    <pre>
+public class GameManager : NetworkBehaviour
+{
+    private NetworkVariable&lt;bool&gt; isGameOver = new NetworkVariable&lt;bool&gt;(
+        false,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+    
+    private NetworkVariable&lt;int&gt; winnerTeamId = new NetworkVariable&lt;int&gt;(
+        -1,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server);
+    
+    public static GameManager Instance { get; private set; }
+    
+    public void EndGame(int winner)
+    {
+        if (!IsServer || isGameOver.Value) return;
+        
+        winnerTeamId.Value = winner;
+        isGameOver.Value = true;
+        
+        Invoke(nameof(ShowGameOverScreen), gameEndDelay);
+    }
+    
+    public bool IsGameOver() => isGameOver.Value;
+}
+    </pre>
+    <p class="code-caption">Kod 14: GameManager - Oyun durumu yönetimi</p>
+
+    <!-- CONCLUSION -->
+    <h2>III. Conclusion</h2>
+
+    <h3>A. What Is Next For Your Project (Gelecek Planları)</h3>
+    <p>
+        Bu proje, temel RTS mekaniklerini başarıyla implement etmiştir. Gelecekte yapılması planlanan geliştirmeler:
+    </p>
+    <ul>
+        <li><strong>Fog of War:</strong> Keşfedilmemiş alanların karanlık gösterilmesi</li>
+        <li><strong>Teknoloji Ağacı:</strong> Araştırma yaparak yeni birimler ve yetenekler açma</li>
+        <li><strong>Daha Fazla Birim Türü:</strong> Kuşatma makineleri, süvariler vb.</li>
+        <li><strong>AI Rakip:</strong> Yapay zeka kontrollü düşman oyuncu</li>
+        <li><strong>Mini Harita:</strong> Taktik görünüm için mini harita implementasyonu</li>
+        <li><strong>Ses Efektleri:</strong> Birim ve savaş ses efektlerinin eklenmesi</li>
+        <li><strong>Daha Fazla Oyuncu:</strong> 4 veya daha fazla oyunculu mod</li>
+        <li><strong>Kayıt ve Tekrar İzleme:</strong> Oyun kayıtlarının saklanması</li>
+    </ul>
+
+    <h3>B. Summary (Özet)</h3>
+    <p>
+        Bu projede, Age of Empires benzeri bir RTS oyunu Unity ve Photon Networking kullanılarak geliştirilmiştir.
+        Proje kapsamında:
+    </p>
+    <ul>
+        <li>Object-Oriented Programming prensipleri etkin bir şekilde kullanılmıştır</li>
+        <li>Modüler ve genişletilebilir bir kod mimarisi oluşturulmuştur</li>
+        <li>Multiplayer senkronizasyonu Server-Authoritative mimari ile sağlanmıştır</li>
+        <li>Kaynak yönetimi, birim kontrolü ve savaş sistemleri implement edilmiştir</li>
+        <li>6 farklı formasyon tipi matematiksel olarak hesaplanmıştır</li>
+        <li>UI sistemi kullanıcı dostu bir deneyim sunmak için tasarlanmıştır</li>
+    </ul>
+    <p>
+        Proje, RTS oyun geliştirmenin temel zorluklarını ve çözümlerini öğretici bir şekilde deneyimlememizi sağlamıştır.
+        Network programlama, game design patterns ve Unity'nin ileri seviye özelliklerini kullanma konusunda değerli deneyimler kazanılmıştır.
+    </p>
+
+    <!-- REFERENCES -->
+    <h2>IV. References</h2>
+    <div class="references">
+        <p>[1] Unity Technologies, "Unity Documentation," 2025. [Online]. Available: https://docs.unity3d.com/</p>
+        <p>[2] Photon Engine, "PUN 2 Introduction," 2025. [Online]. Available: https://doc.photonengine.com/en-us/pun/current/getting-started/pun-intro</p>
+        <p>[3] Photon Engine, "Photon Voice Documentation," 2025. [Online]. Available: https://doc.photonengine.com/en-us/voice/current/getting-started/voice-intro</p>
+        <p>[4] Unity Technologies, "Netcode for GameObjects," 2025. [Online]. Available: https://docs-multiplayer.unity3d.com/netcode/current/about/</p>
+        <p>[5] ObsessiveGames, "MirrorMultiplayerRTS," GitHub Repository. [Online]. Available: https://github.com/ObsessiveGames/MirrorMultiplayerRTS</p>
+        <p>[6] Unity Technologies, "NavMesh Documentation," 2025. [Online]. Available: https://docs.unity3d.com/Manual/nav-BuildingNavMesh.html</p>
+    </div>
+
+    <!-- APPENDIX -->
+    <h2>V. Appendix - Project Structure</h2>
+    <p class="table-caption">Tablo 3: Proje Dosya Yapısı</p>
+    <table>
+        <tr>
+            <th>Klasör/Dosya</th>
+            <th>Açıklama</th>
+        </tr>
+        <tr>
+            <td>Assets/Scripts/</td>
+            <td>Ana script dosyaları</td>
+        </tr>
+        <tr>
+            <td>├── UnitBase.cs</td>
+            <td>Tüm birimler için abstract base class</td>
+        </tr>
+        <tr>
+            <td>├── SoldierUnit.cs</td>
+            <td>Asker birimleri için temel sınıf</td>
+        </tr>
+        <tr>
+            <td>├── VillagerUnit.cs</td>
+            <td>Köylü birimi (kaynak toplama)</td>
+        </tr>
+        <tr>
+            <td>├── ArcherUnit.cs</td>
+            <td>Okçu birimi (uzaktan saldırı)</td>
+        </tr>
+        <tr>
+            <td>├── PikemanUnit.cs</td>
+            <td>Mızrakçı birimi</td>
+        </tr>
+        <tr>
+            <td>├── RTSController.cs</td>
+            <td>Ana kontrol sistemi</td>
+        </tr>
+        <tr>
+            <td>├── ResourceManager.cs</td>
+            <td>Kaynak yönetim sistemi</td>
+        </tr>
+        <tr>
+            <td>├── ResourceNode.cs</td>
+            <td>Toplanabilir kaynak node</td>
+        </tr>
+        <tr>
+            <td>├── ArmyFormation.cs</td>
+            <td>Formasyon sistemi</td>
+        </tr>
+        <tr>
+            <td>├── Fighter.cs</td>
+            <td>Savaş mekaniği</td>
+        </tr>
+        <tr>
+            <td>├── Health.cs</td>
+            <td>Can sistemi</td>
+        </tr>
+        <tr>
+            <td>├── Mover.cs</td>
+            <td>Hareket sistemi</td>
+        </tr>
+        <tr>
+            <td>├── GameManager.cs</td>
+            <td>Oyun durumu yönetimi</td>
+        </tr>
+        <tr>
+            <td>├── PlayerSpawnManager.cs</td>
+            <td>Oyuncu ve birim spawn</td>
+        </tr>
+        <tr>
+            <td>├── UnitTrainingSystem.cs</td>
+            <td>Asker eğitim sistemi</td>
+        </tr>
+        <tr>
+            <td>├── BuildingConstruction.cs</td>
+            <td>Bina inşa sistemi</td>
+        </tr>
+        <tr>
+            <td>├── StorageBuilding.cs</td>
+            <td>Depo binası</td>
+        </tr>
+        <tr>
+            <td>├── CameraController.cs</td>
+            <td>RTS kamera kontrolü</td>
+        </tr>
+        <tr>
+            <td>Assets/Scripts/UI/</td>
+            <td>UI script dosyaları</td>
+        </tr>
+        <tr>
+            <td>├── TrainingUI.cs</td>
+            <td>Asker eğitim UI</td>
+        </tr>
+        <tr>
+            <td>├── BuildingPurchaseUI.cs</td>
+            <td>Bina satın alma UI</td>
+        </tr>
+        <tr>
+            <td>├── ResourceDisplayUI.cs</td>
+            <td>Kaynak gösterimi</td>
+        </tr>
+        <tr>
+            <td>├── GameOverUI.cs</td>
+            <td>Oyun sonu ekranı</td>
+        </tr>
+        <tr>
+            <td>Assets/Prefabs/</td>
+            <td>Prefab dosyaları</td>
+        </tr>
+        <tr>
+            <td>Assets/Scenes/</td>
+            <td>Oyun sahneleri</td>
+        </tr>
+    </table>
+
+    <h2>VI. Controls (Oyun Kontrolleri)</h2>
+    <p class="table-caption">Tablo 4: Oyun Kontrolleri</p>
+    <table>
+        <tr>
+            <th>Tuş/Mouse</th>
+            <th>İşlev</th>
+        </tr>
+        <tr>
+            <td>Sağ Mouse Tıklama</td>
+            <td>Birim seçimi / Box selection</td>
+        </tr>
+        <tr>
+            <td>Sol Mouse Tıklama</td>
+            <td>Seçili birimlere komut ver (hareket/saldırı/toplama)</td>
+        </tr>
+        <tr>
+            <td>Orta Mouse</td>
+            <td>Seçimden çıkar</td>
+        </tr>
+        <tr>
+            <td>Tab / 1</td>
+            <td>Tüm birimleri seç</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Okçuları seç</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Mızrakçıları seç</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Tüm köylüleri seç</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Oduncuları seç</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Madencileri seç</td>
+        </tr>
+        <tr>
+            <td>K</td>
+            <td>Formasyon menüsü aç/kapat</td>
+        </tr>
+        <tr>
+            <td>B</td>
+            <td>Eğitim menüsü aç/kapat</td>
+        </tr>
+        <tr>
+            <td>ESC</td>
+            <td>Seçimi temizle / Menü kapat</td>
+        </tr>
+        <tr>
+            <td>WASD / Arrow Keys</td>
+            <td>Kamera hareketi</td>
+        </tr>
+        <tr>
+            <td>Mouse Scroll</td>
+            <td>Zoom in/out</td>
+        </tr>
+    </table>
+
+</body>
+</html>
